@@ -1,0 +1,20 @@
+● gridops-logger.service - GridOps power logger (Lab 1)
+     Loaded: loaded (/etc/systemd/system/gridops-logger.service; enabled; preset: enabled)
+     Active: active (running) since Sat 2026-11-28 16:10:25 GMT; 4min 23s ago
+   Main PID: 8286 (python3)
+      Tasks: 1 (limit: 9444)
+     Memory: 5.0M (peak: 5.2M)
+        CPU: 97ms
+     CGroup: /system.slice/gridops-logger.service
+             └─8286 /usr/bin/python3 /home/tolu_dev/projects/gridops/logger/meter.py
+
+Nov 28 16:14:00 TEmmanuel python3[8286]: 2026-11-28T16:14:00,229.7,2.58,0.972,575.7,0.03475
+Nov 28 16:14:05 TEmmanuel python3[8286]: 2026-11-28T16:14:05,231.3,2.43,0.965,541.7,0.0355
+Nov 28 16:14:10 TEmmanuel python3[8286]: 2026-11-28T16:14:10,228.1,2.95,0.921,619.4,0.03636
+Nov 28 16:14:15 TEmmanuel python3[8286]: 2026-11-28T16:14:15,230.8,2.71,0.968,606.5,0.03721
+Nov 28 16:14:20 TEmmanuel python3[8286]: 2026-11-28T16:14:20,230.2,2.66,0.91,556.7,0.03798
+Nov 28 16:14:25 TEmmanuel python3[8286]: 2026-11-28T16:14:25,228.0,2.71,0.914,564.3,0.03876
+Nov 28 16:14:30 TEmmanuel python3[8286]: 2026-11-28T16:14:30,231.5,2.71,0.947,594.5,0.03959
+Nov 28 16:14:35 TEmmanuel python3[8286]: 2026-11-28T16:14:35,232.3,2.9,0.953,642.8,0.04048
+Nov 28 16:14:40 TEmmanuel python3[8286]: 2026-11-28T16:14:40,229.9,2.43,0.954,533.0,0.04122
+Nov 28 16:14:45 TEmmanuel python3[8286]: 2026-11-28T16:14:45,231.3,2.96,0.948,648.8,0.04212

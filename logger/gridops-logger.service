@@ -1,0 +1,13 @@
+[Unit]
+Description=GridOps power logger (Lab 1)
+After=network.target
+
+[Service]
+User=tolu_dev
+WorkingDirectory=/home/tolu_dev/projects/gridops/logger
+ExecStart=/usr/bin/python3 /home/tolu_dev/projects/gridops/logger/meter.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
