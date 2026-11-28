@@ -1,0 +1,51 @@
+tolu_dev@TEmmanuel:~/projects/gridops$ cd ~/projects/groodopsmkdir -p logger
+tolu_dev@TEmmanuel:~/projects/gridops$ cd logger
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ code meter ..py
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ pyton3 meter.py[1@h
+2026-11-28T15:30:12,228.4,1.93,0.93,410.6,0.00057
+2026-11-28T15:30:17,230.8,2.22,0.929,475.6,0.00123
+2026-11-28T15:30:22,229.6,1.94,0.939,417.7,0.00181
+2026-11-28T15:30:27,232.3,2.15,0.923,462.0,0.00245
+2026-11-28T15:30:32,228.7,1.89,0.972,419.1,0.00303
+2026-11-28T15:30:37,227.9,2.08,0.918,435.9,0.00364
+2026-11-28T15:30:42,230.1,1.9,0.973,425.9,0.00423
+2026-11-28T15:30:47,229.7,2.01,0.907,418.8,0.00481
+2026-11-28T15:30:52,229.6,2.01,0.909,418.7,0.00539
+2026-11-28T15:30:57,231.9,2.3,0.976,521.1,0.00612
+2026-11-28T15:31:01,227.8,1.96,0.949,423.7,0.00671
+2026-11-28T15:31:06,228.4,2.26,0.909,470.3,0.00736
+2026-11-28T15:31:11,230.9,2.27,0.927,485.1,0.00803
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ ls data
+power_log.csv
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ ls -l data
+total 4
+-rw-r--r-- 1 tolu_dev tolu_dev 736 Nov 28 15:31 power_log.csv
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ head -n 5 data/pow er_log.scsv
+timestamp,voltage_v,current_a,power_factor,power_w,energy_kwh
+2026-11-28T15:30:12,228.4,1.93,0.93,410.6,0.00057
+2026-11-28T15:30:17,230.8,2.22,0.929,475.6,0.00123
+2026-11-28T15:30:22,229.6,1.94,0.939,417.7,0.00181
+2026-11-28T15:30:27,232.3,2.15,0.923,462.0,0.00245
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ awk -F, 'NR>1 {s+=$5; n++} END {printf"Average power: %.1fW over %d redings\n", s/n, n}' data/power-log.csvlog.csv_log.csv
+Average power: 445.0W over 13 redings
+tolu_dev@TEmmanuel:~/projects/gridops/logger$ systemctl status gridops-logger --no-pagertolu_dev@TEmmanuel:~/projects/gridops/logger$ leep 6
+# wait for the 5-second restarttolu_dev@TEmmanuel:~/projects/gridops/logger$ sudo kill -9 <PID> # force-kill it, using the number printed abovetolu_dev@TEmmanuel:~/projects/gridops/logger$ systemctl show -p MainPID gridops-loggertolu_dev@TEmmanuel:~/projects/gridops/logger$ # find the process number (PID) of the running loggertolu_dev@TEmmanuel:~/projects/gridops/logger$ systemctl status gridops-logger --no-pagertolu_dev@TEmmanuel:~/projects/gridops/logger$ journalctl -u gridops-logger -f
+Nov 28 16:13:05 TEmmanuel python3[8286]: 2026-11-28T16:13:05,230.0,2.41,0.974,539.1,0.02589
+Nov 28 16:13:10 TEmmanuel python3[8286]: 2026-11-28T16:13:10,228.8,2.78,0.961,611.3,0.02674
+Nov 28 16:13:15 TEmmanuel python3[8286]: 2026-11-28T16:13:15,228.8,2.73,0.967,604.0,0.02758
+Nov 28 16:13:20 TEmmanuel python3[8286]: 2026-11-28T16:13:20,231.9,2.45,0.937,533.3,0.02832
+Nov 28 16:13:25 TEmmanuel python3[8286]: 2026-11-28T16:13:25,225.7,2.72,0.906,556.0,0.02909
+Nov 28 16:13:30 TEmmanuel python3[8286]: 2026-11-28T16:13:30,231.9,2.5,0.942,545.4,0.02985
+Nov 28 16:13:35 TEmmanuel python3[8286]: 2026-11-28T16:13:35,232.9,2.79,0.975,632.5,0.03073
+Nov 28 16:13:40 TEmmanuel python3[8286]: 2026-11-28T16:13:40,229.3,2.74,0.927,582.2,0.03154
+Nov 28 16:13:45 TEmmanuel python3[8286]: 2026-11-28T16:13:45,230.9,2.52,0.93,542.3,0.03229
+Nov 28 16:13:50 TEmmanuel python3[8286]: 2026-11-28T16:13:50,233.2,2.54,0.955,565.4,0.03308
+Nov 28 16:13:55 TEmmanuel python3[8286]: 2026-11-28T16:13:55,230.1,2.88,0.951,630.3,0.03395
+Nov 28 16:14:00 TEmmanuel python3[8286]: 2026-11-28T16:14:00,229.7,2.58,0.972,575.7,0.03475
+Nov 28 16:14:05 TEmmanuel python3[8286]: 2026-11-28T16:14:05,231.3,2.43,0.965,541.7,0.0355
+Nov 28 16:14:10 TEmmanuel python3[8286]: 2026-11-28T16:14:10,228.1,2.95,0.921,619.4,0.03636
+Nov 28 16:14:15 TEmmanuel python3[8286]: 2026-11-28T16:14:15,230.8,2.71,0.968,606.5,0.03721
+Nov 28 16:14:20 TEmmanuel python3[8286]: 2026-11-28T16:14:20,230.2,2.66,0.91,556.7,0.03798
+Nov 28 16:14:25 TEmmanuel python3[8286]: 2026-11-28T16:14:25,228.0,2.71,0.914,564.3,0.03876
+Nov 28 16:14:30 TEmmanuel python3[8286]: 2026-11-28T16:14:30,231.5,2.71,0.947,594.5,0.03959
+^C
